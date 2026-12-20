@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小胡烘焙｜一起快樂學烘焙！</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tone.js for gentle sound effects (no external audio URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- Google Fonts: Noto Sans TC for clear, friendly Traditional Chinese readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF9F0',
+            wheat: '#F5E6CC',
+            wheatDark: '#E6CFA8',
+            bakery: '#7B4B2A',
+            bakeryLight: '#A46B43',
+            bakeryDark: '#523018',
+            mint: '#D6F0E6',
+            mintDark: '#2E7D63',
+            berry: '#FDE8E8',
+            berryDark: '#B83232',
+            honey: '#FEF3C7',
+            honeyDark: '#92400E'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+    body {
+      background-color: #FFF9F0;
+      color: #4A2E1B;
+      background-image: radial-gradient(#EBD9BE 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .bake-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .bake-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -8px rgba(123, 75, 42, 0.16);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.35s ease-out forwards;
+    }
+
+    .custom-check:checked {
+      background-color: #2E7D63;
+      border-color: #2E7D63;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-wheat selection:text-bakeryDark">
+
+  <!-- Top Friendly Header -->
+  <header class="bg-gradient-to-r from-[#FFF3DF] via-[#F9E7C9] to-[#E6F5EE] border-b-4 border-wheatDark shadow-sm sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <!-- Brand / Logo -->
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-bakery text-white flex items-center justify-center text-2xl sm:text-3xl shadow-md shrink-0">
+            🥖
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-black text-bakeryDark tracking-wide leading-tight">
+              小胡烘焙
+            </h1>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Navigation Bar -->
+      <nav class="mt-3 -mx-1 px-1 overflow-x-auto no-scrollbar" aria-label="學習分類導覽">
+        <div class="flex items-center gap-2 min-w-max pb-1" id="nav-tabs">
+          <button type="button" data-tab="news" onclick="switchTab('news')"
+            class="nav-tab flex items-center gap-1.5 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-bakery text-white border-bakery shadow-md">
+            <span>📢</span><span>消息公告</span>
+          </button>
+          <button type="button" data-tab="ppt" onclick="switchTab('ppt')"
+            class="nav-tab flex items-center gap-1.5 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+            <span>📊</span><span>學科PPT</span>
+          </button>
+          <button type="button" data-tab="theory-video" onclick="switchTab('theory-video')"
+            class="nav-tab flex items-center gap-1.5 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+            <span>🎥</span><span>學科影片</span>
+          </button>
+          <button type="button" data-tab="game" onclick="switchTab('game')"
+            class="nav-tab flex items-center gap-1.5 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+            <span>🎮</span><span>遊戲評量</span>
+          </button>
+          <button type="button" data-tab="exam" onclick="switchTab('exam')"
+            class="nav-tab flex items-center gap-1.5 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+            <span>📚</span><span>考古題</span>
+          </button>
+          <button type="button" data-tab="notice" onclick="switchTab('notice')"
+            class="nav-tab flex items-center gap-1.5 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+            <span>⚠️</span><span>檢定注意事項</span>
+          </button>
+          <button type="button" data-tab="honor" onclick="switchTab('honor')"
+            class="nav-tab flex items-center gap-1.5 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+            <span>🏆</span><span>成績公告/查詢</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Encouraging Welcome Banner -->
+    <div class="mb-6 bg-white rounded-3xl border-2 border-wheatDark p-5 sm:p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 rounded-full bg-mint flex items-center justify-center text-3xl shrink-0 border-2 border-mintDark/20">
+          👩‍🍳
+        </div>
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-bakeryDark">嗨！同學你好，今天想練習什麼呢？</h2>
+          <p class="text-sm sm:text-base text-bakeryLight mt-1">
+            點選上面的按鈕就能切換課程，每天練習一點點，你會越來越厲害！
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. 消息公告 (News) -->
+    <section id="section-news" class="tab-section animate-fade-up space-y-5">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h3 class="text-2xl font-black text-bakeryDark flex items-center gap-2">
+          <span class="bg-wheat p-2 rounded-2xl">📢</span> 消息公告
+        </h3>
+        <span class="text-sm font-bold text-bakeryLight bg-white px-3 py-1 rounded-full border border-wheatDark">
+          重要事情看這裡！
+        </span>
+      </div>
+
+      <!-- Pinned Announcement -->
+      <div class="bg-honey border-2 border-amber-300 rounded-3xl p-5 sm:p-6 shadow-sm bake-card">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="bg-amber-500 text-white text-xs font-black px-3 py-1 rounded-full">📌 置頂重要</span>
+          <span id="news-pinned-date" class="text-sm font-bold text-honeyDark">2026/12/18 發布</span>
+        </div>
+        <h4 id="news-pinned-title" class="text-xl font-black text-bakeryDark mb-2">丙級烘焙學科「第一次模擬測驗」通知</h4>
+        <p id="news-pinned-content" class="text-base text-bakery leading-relaxed whitespace-pre-line">下週三（12/23）上午第 3、4 節，我們要在烘焙教室進行學科模擬測驗喔！
+這次只考「單元一：原料認識」和「單元二：機具安全」，共有 20 題選擇題，大家記得先到【遊戲評量】玩一下快問快答練習！</p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a href="https://sites.google.com/view/tingchen-game/full-page-embed/%E9%81%8A%E6%88%B2%E8%A9%95%E9%87%8F" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-bakery hover:bg-bakeryDark text-white font-bold rounded-2xl shadow transition">
+            🎮 馬上去玩遊戲練習
+          </a>
+          <button onclick="switchTab('ppt')" class="px-5 py-2.5 bg-white hover:bg-wheat text-bakery border-2 border-wheatDark font-bold rounded-2xl transition">
+            📊 看複習PPT
+          </button>
+        </div>
+      </div>
+
+      <!-- Other Announcements Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="bg-white border-2 border-wheatDark rounded-3xl p-5 bake-card">
+          <div class="flex items-center justify-between mb-2">
+            <span class="bg-mint text-mintDark text-xs font-black px-3 py-1 rounded-full">實作提醒</span>
+            <span id="news-practice-date" class="text-xs font-bold text-bakeryLight">12/15</span>
+          </div>
+          <h4 id="news-practice-title" class="text-lg font-black text-bakeryDark mb-2">實作課請記得帶齊服裝 👕</h4>
+          <ul id="news-practice-list" class="space-y-1.5 text-sm sm:text-base text-bakery">
+            <li>✅ 白色工作帽（頭髮要收進去）</li>
+            <li>✅ 乾淨的圍裙與擦手毛巾</li>
+            <li>✅ 防滑包鞋（不可以穿拖鞋喔！）</li>
+          </ul>
+        </article>
+
+        <article class="bg-white border-2 border-wheatDark rounded-3xl p-5 bake-card">
+          <div class="flex items-center justify-between mb-2">
+            <span class="bg-wheat text-bakery text-xs font-black px-3 py-1 rounded-full">本週進度</span>
+            <span id="news-progress-date" class="text-xs font-bold text-bakeryLight">12/12</span>
+          </div>
+          <h4 id="news-progress-title" class="text-lg font-black text-bakeryDark mb-2">這週要學什麼呢？</h4>
+          <p id="news-progress-content" class="text-sm sm:text-base text-bakery leading-relaxed whitespace-pre-line">我們這週要認識高筋、中筋、低筋麵粉的差別，還有學習怎麼用電子秤把麵粉秤得剛剛好！</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. 學科PPT (PPT) -->
+    <section id="section-ppt" class="tab-section hidden animate-fade-up space-y-5">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h3 class="text-2xl font-black text-bakeryDark flex items-center gap-2">
+          <span class="bg-wheat p-2 rounded-2xl">📊</span> 學科PPT（共 16 份）
+        </h3>
+        <span class="text-sm font-bold text-bakeryLight bg-white px-3 py-1 rounded-full border border-wheatDark">
+          字大圖多，搭配老師口訣輕鬆複習！
+        </span>
+      </div>
+
+      <!-- PPT Category Filter Buttons -->
+      <div class="flex flex-wrap gap-2" id="ppt-filter-bar">
+        <button type="button" data-cat="all" onclick="filterPPT('all')"
+          class="ppt-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-bakery text-white border-bakery shadow-sm">
+          全部顯示 (16)
+        </button>
+        <button type="button" data-cat="項目一" onclick="filterPPT('項目一')"
+          class="ppt-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目一 (1)
+        </button>
+        <button type="button" data-cat="項目二" onclick="filterPPT('項目二')"
+          class="ppt-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目二 (5)
+        </button>
+        <button type="button" data-cat="項目三" onclick="filterPPT('項目三')"
+          class="ppt-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目三 (6)
+        </button>
+        <button type="button" data-cat="項目四" onclick="filterPPT('項目四')"
+          class="ppt-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目四 (2)
+        </button>
+        <button type="button" data-cat="項目五" onclick="filterPPT('項目五')"
+          class="ppt-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目五 (1)
+        </button>
+        <button type="button" data-cat="項目六" onclick="filterPPT('項目六')"
+          class="ppt-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目六 (1)
+        </button>
+      </div>
+
+      <!-- PPT Cards Grid (rendered by JS) -->
+      <div id="ppt-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 2b. 學科影片 (Theory Videos) -->
+    <section id="section-theory-video" class="tab-section hidden animate-fade-up space-y-5">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h3 class="text-2xl font-black text-bakeryDark flex items-center gap-2">
+          <span class="bg-wheat p-2 rounded-2xl">🎥</span> 學科影片（共 16 部）
+        </h3>
+        <span class="text-sm font-bold text-bakeryLight bg-white px-3 py-1 rounded-full border border-wheatDark">
+          看影片記重點，學科觀念更清楚！
+        </span>
+      </div>
+
+      <!-- Video Category Filter Buttons -->
+      <div class="flex flex-wrap gap-2" id="video-filter-bar">
+        <button type="button" data-cat="all" onclick="filterVideos('all')"
+          class="video-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-bakery text-white border-bakery shadow-sm">
+          全部顯示 (16)
+        </button>
+        <button type="button" data-cat="項目一" onclick="filterVideos('項目一')"
+          class="video-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目一 (1)
+        </button>
+        <button type="button" data-cat="項目二" onclick="filterVideos('項目二')"
+          class="video-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目二 (5)
+        </button>
+        <button type="button" data-cat="項目三" onclick="filterVideos('項目三')"
+          class="video-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目三 (6)
+        </button>
+        <button type="button" data-cat="項目四" onclick="filterVideos('項目四')"
+          class="video-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目四 (2)
+        </button>
+        <button type="button" data-cat="項目五" onclick="filterVideos('項目五')"
+          class="video-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目五 (1)
+        </button>
+        <button type="button" data-cat="項目六" onclick="filterVideos('項目六')"
+          class="video-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目六 (1)
+        </button>
+      </div>
+
+      <!-- Theory Video Cards Grid (rendered by JS) -->
+      <div id="video-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 3b. 遊戲評量 (Games & Wordwall) -->
+    <section id="section-game" class="tab-section hidden animate-fade-up space-y-5">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h3 class="text-2xl font-black text-bakeryDark flex items-center gap-2">
+          <span class="bg-wheat p-2 rounded-2xl">🎮</span> 遊戲評量（共 18 個 Wordwall 遊戲）
+        </h3>
+        <a href="https://sites.google.com/view/tingchen-game/full-page-embed/%E9%81%8A%E6%88%B2%E8%A9%95%E9%87%8F" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-mint hover:bg-mintDark text-mintDark hover:text-white font-bold text-sm border border-mintDark/30 transition shadow-sm">
+          ↗ 開啟 Google 協作平台遊戲評量
+        </a>
+      </div>
+
+      <!-- Wordwall Filter Bar -->
+      <div class="flex flex-wrap gap-2" id="game-filter-bar">
+        <button type="button" data-cat="all" onclick="filterGames('all')"
+          class="game-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-bakery text-white border-bakery shadow-sm">
+          全部顯示 (18)
+        </button>
+        <button type="button" data-cat="項目一" onclick="filterGames('項目一')"
+          class="game-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目一 (1)
+        </button>
+        <button type="button" data-cat="項目二" onclick="filterGames('項目二')"
+          class="game-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目二 (5)
+        </button>
+        <button type="button" data-cat="項目三" onclick="filterGames('項目三')"
+          class="game-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目三 (6)
+        </button>
+        <button type="button" data-cat="項目四" onclick="filterGames('項目四')"
+          class="game-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目四 (2)
+        </button>
+        <button type="button" data-cat="項目五" onclick="filterGames('項目五')"
+          class="game-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目五 (2)
+        </button>
+        <button type="button" data-cat="項目六" onclick="filterGames('項目六')"
+          class="game-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat">
+          項目六 (2)
+        </button>
+      </div>
+
+      <!-- Wordwall Cards Grid (rendered by JS) -->
+      <div id="game-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 4. 考古題 (Past Exams) -->
+    <section id="section-exam" class="tab-section hidden animate-fade-up space-y-5">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h3 class="text-2xl font-black text-bakeryDark flex items-center gap-2">
+          <span class="bg-wheat p-2 rounded-2xl">📚</span> 考古題（106～115 年度）
+        </h3>
+        <a href="https://drive.google.com/drive/folders/1yAyRgwTsPv5rWdW2_YFOA43gMM2joZQo" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-mint hover:bg-mintDark text-mintDark hover:text-white font-bold text-sm border border-mintDark/30 transition shadow-sm">
+          📂 開啟完整考古題雲端資料夾 ↗
+        </a>
+      </div>
+
+      <!-- Exam Cards Grid (rendered by JS) -->
+      <div id="exam-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 5. 檢定注意事項 (Exam Notices) -->
+    <section id="section-notice" class="tab-section hidden animate-fade-up space-y-5">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h3 class="text-2xl font-black text-bakeryDark flex items-center gap-2">
+          <span class="bg-wheat p-2 rounded-2xl">⚠️</span> 檢定注意事項
+        </h3>
+        <span class="text-sm font-bold text-bakeryLight bg-white px-3 py-1 rounded-full border border-wheatDark">
+          出發考試前，記得一項一項檢查喔！
+        </span>
+      </div>
+
+      <div class="bg-honey border-2 border-amber-300 rounded-3xl p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="text-3xl">⏰</span>
+          <h4 class="text-xl font-black text-bakeryDark">準時報到最重要！</h4>
+        </div>
+        <p class="text-base text-bakery leading-relaxed">
+          請務必比檢定時間<strong>提早 30 分鐘</strong>到達考場報到，深呼吸放輕鬆，照著平常練習的步驟慢慢做就可以了！
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- 學科注意事項 -->
+        <div class="bg-white border-2 border-wheatDark rounded-3xl p-5 bake-card md:col-span-2">
+          <div class="inline-block bg-honey text-honeyDark text-xs font-black px-3 py-1 rounded-full mb-2">
+            📝 學科應檢
+          </div>
+          <h4 class="text-lg sm:text-xl font-black text-bakeryDark mb-3">學科注意事項</h4>
+          <ul class="space-y-2.5 text-sm sm:text-base text-bakery">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0">●</span>
+              <span><strong>考試時間：</strong>上午 09:50 - 11:40（延長至 12:00）</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0">●</span>
+              <span><strong>考試地點：</strong>台南市新營高工（台南市新營區中正路68號）</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0">●</span>
+              <span><strong>準備物品：</strong>准考證、身分證、原子筆（藍色）、立可帶、2B鉛筆、橡皮擦</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0">●</span>
+              <span><strong>注意事項：</strong>入場考試，<strong>禁止隨身攜帶行動電話、呼叫器或其他電子通訊攝影器材等</strong>進入試場。</span>
+            </li>
+          </ul>
+          <div class="mt-4 bg-berry/60 border-2 border-berryDark/30 rounded-2xl p-3.5 text-sm sm:text-base font-bold text-berryDark">
+            ◎ 請同學自行前往考試場地，並於 <strong>9：20</strong> 在<strong>新營高工校門口集合</strong>。
+          </div>
+        </div>
+
+        <!-- 術科注意事項 -->
+        <div class="bg-white border-2 border-wheatDark rounded-3xl p-5 bake-card md:col-span-2">
+          <div class="inline-block bg-mint text-mintDark text-xs font-black px-3 py-1 rounded-full mb-2">
+            👨‍🍳 術科應檢
+          </div>
+          <h4 class="text-lg sm:text-xl font-black text-bakeryDark mb-3">術科注意事項</h4>
+
+          <div class="bg-cream border-2 border-wheatDark rounded-2xl p-4 mb-4 space-y-1.5 text-sm sm:text-base text-bakery">
+            <p class="flex items-start gap-2">
+              <span class="shrink-0">●</span>
+              <span><strong>考試時間：</strong>6 小時</span>
+            </p>
+            <p class="flex items-start gap-2">
+              <span class="shrink-0">●</span>
+              <span><strong>考試地點：</strong>曾文農工</span>
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <h5 class="text-base font-black text-berryDark mb-2 flex items-center gap-1.5">
+                <span>🪪</span><span>必帶物品（證件、文件與文具工具）</span>
+              </h5>
+              <ul class="space-y-2.5 text-sm sm:text-base text-bakery">
+                <li class="flex items-start gap-2.5">
+                  <input type="checkbox" class="custom-check mt-1 w-5 h-5 rounded border-2 border-wheatDark accent-mintDark shrink-0 cursor-pointer">
+                  <span><strong>學科准考證</strong>、<strong>術科檢定通知單</strong>、<strong>身分證</strong>、<strong>配方表</strong></span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <input type="checkbox" class="custom-check mt-1 w-5 h-5 rounded border-2 border-wheatDark accent-mintDark shrink-0 cursor-pointer">
+                  <span><strong>計算機</strong>、<strong>原子筆</strong>、<strong>立可白</strong></span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <input type="checkbox" class="custom-check mt-1 w-5 h-5 rounded border-2 border-wheatDark accent-mintDark shrink-0 cursor-pointer">
+                  <span><strong>計時器 × 2</strong>、<strong>長尺</strong>（量發酵高度與長度用）</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <input type="checkbox" class="custom-check mt-1 w-5 h-5 rounded border-2 border-wheatDark accent-mintDark shrink-0 cursor-pointer">
+                  <span><strong>毛巾</strong>（易流汗者多帶一條擦汗）</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h5 class="text-base font-black text-mintDark mb-2 flex items-center gap-1.5">
+                <span>👕</span><span>服裝與儀容衛生規定</span>
+              </h5>
+              <ul class="space-y-2.5 text-sm sm:text-base text-bakery">
+                <li class="flex items-start gap-2.5">
+                  <input type="checkbox" class="custom-check mt-1 w-5 h-5 rounded border-2 border-wheatDark accent-mintDark shrink-0 cursor-pointer">
+                  <span><strong>烘焙雙排釦上衣</strong>、<strong>黑色褲</strong>、<strong>白色圍裙</strong>、<strong>廚師帽</strong></span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <input type="checkbox" class="custom-check mt-1 w-5 h-5 rounded border-2 border-wheatDark accent-mintDark shrink-0 cursor-pointer">
+                  <span><strong>球鞋</strong>、<strong>襪子（長度需長過腳踝）</strong></span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <input type="checkbox" class="custom-check mt-1 w-5 h-5 rounded border-2 border-wheatDark accent-mintDark shrink-0 cursor-pointer">
+                  <span><strong>禁止留指甲</strong>（出發前先剪乾淨）</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <input type="checkbox" class="custom-check mt-1 w-5 h-5 rounded border-2 border-wheatDark accent-mintDark shrink-0 cursor-pointer">
+                  <span>將手上飾品全部拿下：<strong>手錶、手鍊、戒指</strong></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 三大麵包烤溫與發酵標準 -->
+        <div class="bg-white border-2 border-wheatDark rounded-3xl p-5 bake-card md:col-span-2">
+          <div class="inline-block bg-wheat text-bakery text-xs font-black px-3 py-1 rounded-full mb-2">
+            🍞 術科製作重點
+          </div>
+          <h4 class="text-lg sm:text-xl font-black text-bakeryDark mb-4">三大麵包烤溫、時間與最後發酵標準（一定要記起來！）</h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-cream border-2 border-wheatDark rounded-2xl p-4">
+              <div class="text-2xl mb-1">🥐</div>
+              <h5 class="text-lg font-black text-bakeryDark mb-2">甜麵包</h5>
+              <ul class="space-y-1.5 text-sm sm:text-base text-bakery">
+                <li>🔥 <strong>烤溫：</strong>200 / 180℃</li>
+                <li>⏱️ <strong>時間：</strong>13 → 2 分鐘</li>
+                <li>📏 <strong>最後發酵（用尺量）：</strong><br>長度 <strong>9 cm</strong>、高度 <strong>4.5 cm</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-cream border-2 border-wheatDark rounded-2xl p-4">
+              <div class="text-2xl mb-1">🥖</div>
+              <h5 class="text-lg font-black text-bakeryDark mb-2">橄欖型麵包</h5>
+              <ul class="space-y-1.5 text-sm sm:text-base text-bakery">
+                <li>🔥 <strong>烤溫：</strong>200 / 180℃</li>
+                <li>⏱️ <strong>時間：</strong>10 → 2 分鐘</li>
+                <li>📏 <strong>最後發酵（用尺量）：</strong><br>長度 <strong>8.5 cm</strong>、高度 <strong>3.5 cm</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-cream border-2 border-wheatDark rounded-2xl p-4">
+              <div class="text-2xl mb-1">🍞</div>
+              <h5 class="text-lg font-black text-bakeryDark mb-2">吐司</h5>
+              <ul class="space-y-1.5 text-sm sm:text-base text-bakery">
+                <li>🔥 <strong>烤溫：</strong>180 / 210℃</li>
+                <li>⏱️ <strong>時間：</strong>30 → 5 / 10 分鐘</li>
+                <li>📏 <strong>最後發酵（用尺量）：</strong><br>麵糰最高點距模具最高點約 <strong>1.5 cm</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 成績公告/查詢 (Honor Roll / Scores) -->
+    <section id="section-honor" class="tab-section hidden animate-fade-up space-y-5">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h3 class="text-2xl font-black text-bakeryDark flex items-center gap-2">
+          <span class="bg-wheat p-2 rounded-2xl">🏆</span> 成績公告/查詢
+        </h3>
+        <span class="text-sm font-bold text-bakeryLight bg-white px-3 py-1 rounded-full border border-wheatDark">
+          每一份努力都值得拍拍手！👏
+        </span>
+      </div>
+
+      <div class="bg-gradient-to-r from-honey via-amber-100 to-wheat border-2 border-amber-300 rounded-3xl p-5 sm:p-6 shadow-sm text-center">
+        <div class="text-4xl mb-2">🎉🥖🎉</div>
+        <h4 class="text-xl sm:text-2xl font-black text-bakeryDark mb-1">烘焙小達人表揚牆</h4>
+        <p class="text-sm sm:text-base text-bakery leading-relaxed">
+          只要認真練習、每天進步一點點，你的名字就會出現在這裡喔！
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white border-2 border-amber-300 rounded-3xl p-5 bake-card text-center flex flex-col items-center">
+          <div class="w-16 h-16 rounded-full bg-honey border-2 border-amber-300 flex items-center justify-center text-3xl mb-3 shadow-sm">🥇</div>
+          <span class="inline-block bg-honey text-honeyDark text-xs font-black px-3 py-1 rounded-full mb-2">學科模擬測驗優良</span>
+          <h5 class="text-lg font-black text-bakeryDark mb-2">小小學霸榜</h5>
+          <ul id="honor-list-1" class="w-full space-y-2 text-sm sm:text-base text-bakery font-bold bg-cream rounded-2xl p-3 border border-wheat">
+            <li>👑 （待老師填入同學姓名）</li>
+            <li>⭐ （待老師填入同學姓名）</li>
+            <li>⭐ （待老師填入同學姓名）</li>
+          </ul>
+        </div>
+
+        <div class="bg-white border-2 border-mintDark/40 rounded-3xl p-5 bake-card text-center flex flex-col items-center">
+          <div class="w-16 h-16 rounded-full bg-mint border-2 border-mintDark/30 flex items-center justify-center text-3xl mb-3 shadow-sm">👨‍🍳</div>
+          <span class="inline-block bg-mint text-mintDark text-xs font-black px-3 py-1 rounded-full mb-2">術科練習之星</span>
+          <h5 class="text-lg font-black text-bakeryDark mb-2">認真操作榜</h5>
+          <ul id="honor-list-2" class="w-full space-y-2 text-sm sm:text-base text-bakery font-bold bg-cream rounded-2xl p-3 border border-wheat">
+            <li>🥖 （待老師填入同學姓名）</li>
+            <li>🥐 （待老師填入同學姓名）</li>
+            <li>🍞 （待老師填入同學姓名）</li>
+          </ul>
+        </div>
+
+        <div class="bg-white border-2 border-berryDark/30 rounded-3xl p-5 bake-card text-center flex flex-col items-center">
+          <div class="w-16 h-16 rounded-full bg-berry border-2 border-berryDark/20 flex items-center justify-center text-3xl mb-3 shadow-sm">🚀</div>
+          <span class="inline-block bg-berry text-berryDark text-xs font-black px-3 py-1 rounded-full mb-2">最佳進步獎</span>
+          <h5 class="text-lg font-black text-bakeryDark mb-2">閃亮進步榜</h5>
+          <ul id="honor-list-3" class="w-full space-y-2 text-sm sm:text-base text-bakery font-bold bg-cream rounded-2xl p-3 border border-wheat">
+            <li>🌟 （待老師填入同學姓名）</li>
+            <li>🌟 （待老師填入同學姓名）</li>
+            <li>🌟 （待老師填入同學姓名）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Friendly Footer -->
+  <footer class="bg-[#F5E6CC] border-t-2 border-wheatDark py-5 px-4 text-center text-sm text-bakery font-medium mt-auto relative">
+    <p class="font-bold">🥖 小胡烘焙 學習網站</p>
+    <p class="text-xs text-bakeryLight mt-1">HUTINGCHEN設計 ｜ 每天進步一點點，你是最棒的小小烘焙師！</p>
+    <button type="button" id="btn-admin-entry" onclick="handleAdminButtonClick()"
+      class="mt-3 sm:mt-0 sm:absolute sm:right-4 sm:bottom-4 px-3 py-1.5 rounded-xl text-xs font-bold bg-bakery hover:bg-bakeryDark text-white border border-bakery shadow-sm transition inline-flex items-center gap-1">
+      <span>🔐</span><span id="btn-admin-label">管理者登入</span>
+    </button>
+  </footer>
+
+  <!-- Custom Info Modal -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-white border-4 border-wheatDark rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fade-up">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <h4 id="modal-title" class="text-xl font-black text-bakeryDark"></h4>
+        <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-wheat hover:bg-wheatDark text-bakery font-black flex items-center justify-center shrink-0">✕</button>
+      </div>
+      <div id="modal-content" class="text-base text-bakery leading-relaxed mb-6"></div>
+      <button onclick="closeModal()" class="w-full py-3 bg-bakery hover:bg-bakeryDark text-white font-black rounded-2xl shadow transition">我知道了！👍</button>
+    </div>
+  </div>
+
+  <!-- Large Responsive PPT Embed & Notes Modal -->
+  <div id="ppt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/65 backdrop-blur-sm">
+    <div class="bg-white border-4 border-wheatDark rounded-3xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl animate-fade-up flex flex-col max-h-[95vh]">
+      <div class="flex items-center justify-between gap-3 mb-3 pb-3 border-b-2 border-wheat">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-2xl shrink-0">📊</span>
+          <h4 id="ppt-modal-title" class="text-lg sm:text-xl font-black text-bakeryDark truncate">簡報標題</h4>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="ppt-modal-download-btn" href="#" target="_blank" rel="noopener noreferrer" download
+            class="hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-mint hover:bg-mintDark text-mintDark hover:text-white font-bold text-sm transition border border-mintDark/30">
+            下載簡報 📥
+          </a>
+          <button type="button" onclick="closePPTModal()"
+            class="w-10 h-10 rounded-full bg-wheat hover:bg-wheatDark text-bakery font-black flex items-center justify-center text-lg transition"
+            aria-label="關閉簡報視窗">✕</button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 mb-3">
+        <button type="button" id="ppt-tab-slide" onclick="switchPPTModalMode('slide')"
+          class="px-4 py-2 rounded-xl font-bold text-sm bg-bakery text-white transition">🖥️ 簡報畫面</button>
+        <button type="button" id="ppt-tab-notes" onclick="switchPPTModalMode('notes')"
+          class="px-4 py-2 rounded-xl font-bold text-sm bg-wheat text-bakery hover:bg-wheatDark transition">📝 重點口訣筆記</button>
+      </div>
+
+      <div id="ppt-view-slide" class="relative w-full bg-cream rounded-2xl overflow-hidden border-2 border-wheatDark" style="padding-top: 56.25%; min-height: 300px; max-height: 62vh;">
+        <iframe id="ppt-modal-iframe" src="" class="absolute inset-0 w-full h-full border-0 hidden" allowfullscreen title="學科PPT簡報"></iframe>
+        <div id="ppt-embed-placeholder" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-cream to-wheat/60">
+          <div class="text-5xl mb-3">📂</div>
+          <h5 class="text-lg sm:text-xl font-black text-bakeryDark mb-2">此簡報已預留內嵌位置</h5>
+          <p class="text-sm sm:text-base text-bakery max-w-lg leading-relaxed">
+            老師只要將 <strong id="ppt-placeholder-file"></strong> 上傳至 <strong>Google 雲端簡報</strong> 或 <strong>OneDrive</strong>，取得內嵌網址（<code>embedUrl</code>）填入程式碼後，學生就能直接在這裡翻頁操作囉！
+          </p>
+        </div>
+      </div>
+
+      <div id="ppt-view-notes" class="hidden overflow-y-auto bg-cream rounded-2xl border-2 border-wheatDark p-5 text-base text-bakery leading-relaxed" style="max-height: 62vh;"></div>
+
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-bakeryLight">
+        <span>💡 提示：點擊簡報右下角的全螢幕圖示，字會變得更大更清楚喔！</span>
+        <a id="ppt-modal-download-btn-mobile" href="#" target="_blank" rel="noopener noreferrer" download
+          class="sm:hidden inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-mint text-mintDark font-bold">下載簡報 📥</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Large Responsive Exam PDF Preview Modal -->
+  <div id="exam-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/65 backdrop-blur-sm">
+    <div class="bg-white border-4 border-wheatDark rounded-3xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl animate-fade-up flex flex-col max-h-[95vh]">
+      <div class="flex items-center justify-between gap-3 mb-3 pb-3 border-b-2 border-wheat">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-2xl shrink-0">📄</span>
+          <h4 id="exam-modal-title" class="text-lg sm:text-xl font-black text-bakeryDark truncate">考古題預覽</h4>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="exam-modal-download-btn" href="#" target="_blank" rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-mint hover:bg-mintDark text-mintDark hover:text-white font-bold text-sm transition border border-mintDark/30">
+            下載 PDF 📥
+          </a>
+          <button type="button" onclick="closeExamModal()"
+            class="w-10 h-10 rounded-full bg-wheat hover:bg-wheatDark text-bakery font-black flex items-center justify-center text-lg transition"
+            aria-label="關閉預覽視窗">✕</button>
+        </div>
+      </div>
+
+      <div class="relative w-full bg-cream rounded-2xl overflow-hidden border-2 border-wheatDark" style="padding-top: 62%; min-height: 320px; max-height: 66vh;">
+        <iframe id="exam-modal-iframe" src="" class="absolute inset-0 w-full h-full border-0" allowfullscreen title="考古題PDF預覽"></iframe>
+      </div>
+
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-bakeryLight">
+        <span>💡 提示：點擊右上角的「下載 PDF」可以把試題存下來或印出來練習！</span>
+        <a id="exam-modal-download-btn-mobile" href="#" target="_blank" rel="noopener noreferrer"
+          class="sm:hidden inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-mint text-mintDark font-bold">下載 PDF 📥</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Large Responsive Wordwall Game Embed Modal -->
+  <div id="game-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/65 backdrop-blur-sm">
+    <div class="bg-white border-4 border-wheatDark rounded-3xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl animate-fade-up flex flex-col max-h-[95vh]">
+      <div class="flex items-center justify-between gap-3 mb-3 pb-3 border-b-2 border-wheat">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-2xl shrink-0">🎮</span>
+          <h4 id="game-modal-title" class="text-lg sm:text-xl font-black text-bakeryDark truncate">遊戲評量</h4>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="game-modal-open-btn" href="#" target="_blank" rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-mint hover:bg-mintDark text-mintDark hover:text-white font-bold text-sm transition border border-mintDark/30">
+            開新視窗挑戰 ↗
+          </a>
+          <button type="button" onclick="closeGameModal()"
+            class="w-10 h-10 rounded-full bg-wheat hover:bg-wheatDark text-bakery font-black flex items-center justify-center text-lg transition"
+            aria-label="關閉遊戲視窗">✕</button>
+        </div>
+      </div>
+
+      <div class="relative w-full bg-cream rounded-2xl overflow-hidden border-2 border-wheatDark" style="padding-top: 62%; min-height: 360px; max-height: 68vh;">
+        <iframe id="game-modal-iframe" src="" class="absolute inset-0 w-full h-full border-0" allowfullscreen title="Wordwall 遊戲評量"></iframe>
+      </div>
+
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-bakeryLight">
+        <span>💡 提示：點擊遊戲畫面右下角可以切換全螢幕玩得更過癮！</span>
+        <a id="game-modal-open-btn-mobile" href="#" target="_blank" rel="noopener noreferrer"
+          class="sm:hidden inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-mint text-mintDark font-bold">開新視窗挑戰 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Large Responsive Theory Video Embed Modal -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/65 backdrop-blur-sm">
+    <div class="bg-white border-4 border-wheatDark rounded-3xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl animate-fade-up flex flex-col max-h-[95vh]">
+      <div class="flex items-center justify-between gap-3 mb-3 pb-3 border-b-2 border-wheat">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-2xl shrink-0">🎥</span>
+          <h4 id="video-modal-title" class="text-lg sm:text-xl font-black text-bakeryDark truncate">學科影片</h4>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="video-modal-open-btn" href="#" target="_blank" rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-mint hover:bg-mintDark text-mintDark hover:text-white font-bold text-sm transition border border-mintDark/30">
+            開新視窗觀看 ↗
+          </a>
+          <button type="button" onclick="closeVideoModal()"
+            class="w-10 h-10 rounded-full bg-wheat hover:bg-wheatDark text-bakery font-black flex items-center justify-center text-lg transition"
+            aria-label="關閉影片視窗">✕</button>
+        </div>
+      </div>
+
+      <div class="relative w-full bg-black rounded-2xl overflow-hidden border-2 border-wheatDark" style="padding-top: 56.25%; min-height: 300px; max-height: 66vh;">
+        <iframe id="video-modal-iframe" src="" class="absolute inset-0 w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen title="學科教學影片"></iframe>
+      </div>
+
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-bakeryLight">
+        <span>💡 提示：點擊影片右下角全螢幕圖示，可以看得更清楚喔！</span>
+        <a id="video-modal-open-btn-mobile" href="#" target="_blank" rel="noopener noreferrer"
+          class="sm:hidden inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-mint text-mintDark font-bold">開新視窗觀看 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
+    <div class="bg-white border-4 border-wheatDark rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-fade-up">
+      <div class="flex items-center justify-between mb-4">
+        <h4 class="text-xl font-black text-bakeryDark flex items-center gap-2">
+          <span>🔐</span><span>管理者登入</span>
+        </h4>
+        <button type="button" onclick="closeAdminLoginModal()"
+          class="w-9 h-9 rounded-full bg-wheat hover:bg-wheatDark text-bakery font-black flex items-center justify-center">✕</button>
+      </div>
+      <p class="text-sm text-bakeryLight mb-4">請輸入老師專屬密碼以編輯公告內容。（預設密碼：<code class="bg-wheat px-1.5 py-0.5 rounded font-bold text-bakeryDark">1234</code>）</p>
+      <input type="password" id="admin-password-input" placeholder="請輸入管理密碼"
+        onkeydown="if(event.key==='Enter') submitAdminLogin()"
+        class="w-full px-4 py-3 rounded-2xl border-2 border-wheatDark bg-cream text-bakeryDark font-bold focus:outline-none focus:border-bakery mb-2" />
+      <p id="admin-login-error" class="hidden text-xs font-bold text-berryDark mb-3">❌ 密碼錯誤，請再試一次！</p>
+      <button type="button" onclick="submitAdminLogin()"
+        class="w-full py-3 bg-bakery hover:bg-bakeryDark text-white font-black rounded-2xl shadow transition mt-2">
+        登入後台
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Edit Announcement Modal -->
+  <div id="admin-edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white border-4 border-wheatDark rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl animate-fade-up flex flex-col max-h-[92vh]">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b-2 border-wheat">
+        <h4 class="text-xl font-black text-bakeryDark flex items-center gap-2">
+          <span>✏️</span><span>後台管理：編輯消息公告與成績</span>
+        </h4>
+        <button type="button" onclick="closeAdminEditModal()"
+          class="w-9 h-9 rounded-full bg-wheat hover:bg-wheatDark text-bakery font-black flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="overflow-y-auto space-y-5 pr-1">
+        <!-- 置頂重要公告 -->
+        <div class="bg-honey/60 border-2 border-amber-300 rounded-2xl p-4 space-y-3">
+          <div class="text-sm font-black text-honeyDark">📌 置頂重要公告</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-bakery mb-1">日期</label>
+              <input id="edit-pinned-date" type="text" class="w-full px-3 py-2 rounded-xl border-2 border-wheatDark bg-white text-sm text-bakeryDark font-bold" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-bakery mb-1">標題</label>
+              <input id="edit-pinned-title" type="text" class="w-full px-3 py-2 rounded-xl border-2 border-wheatDark bg-white text-sm text-bakeryDark font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-bakery mb-1">內文（可換行）</label>
+            <textarea id="edit-pinned-content" rows="3" class="w-full px-3 py-2 rounded-xl border-2 border-wheatDark bg-white text-sm text-bakeryDark leading-relaxed"></textarea>
+          </div>
+        </div>
+
+        <!-- 實作提醒 -->
+        <div class="bg-mint/40 border-2 border-mintDark/30 rounded-2xl p-4 space-y-3">
+          <div class="text-sm font-black text-mintDark">👕 實作提醒</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-bakery mb-1">日期</label>
+              <input id="edit-practice-date" type="text" class="w-full px-3 py-2 rounded-xl border-2 border-wheatDark bg-white text-sm text-bakeryDark font-bold" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-bakery mb-1">標題</label>
+              <input id="edit-practice-title" type="text" class="w-full px-3 py-2 rounded-xl border-2 border-wheatDark bg-white text-sm text-bakeryDark font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-bakery mb-1">提醒項目（一行一項）</label>
+            <textarea id="edit-practice-list" rows="3" class="w-full px-3 py-2 rounded-xl border-2 border-wheatDark bg-white text-sm text-bakeryDark leading-relaxed"></textarea>
+          </div>
+        </div>
+
+        <!-- 本週進度 -->
+        <div class="bg-cream border-2 border-wheatDark rounded-2xl p-4 space-y-3">
+          <div class="text-sm font-black text-bakeryDark">📅 本週進度</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-bakery mb-1">日期</label>
+              <input id="edit-progress-date" type="text" class="w-full px-3 py-2 rounded-xl border-2 border-wheatDark bg-white text-sm text-bakeryDark font-bold" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-bakery mb-1">標題</label>
+              <input id="edit-progress-title" type="text" class="w-full px-3 py-2 rounded-xl border-2 border-wheatDark bg-white text-sm text-bakeryDark font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-bakery mb-1">進度內容</label>
+            <textarea id="edit-progress-content" rows="3" class="w-full px-3 py-2 rounded-xl border-2 border-wheatDark bg-white text-sm text-bakeryDark leading-relaxed"></textarea>
+          </div>
+        </div>
+
+        <!-- 成績公告/查詢 -->
+        <div class="bg-honey/40 border-2 border-amber-300 rounded-2xl p-4 space-y-3">
+          <div class="text-sm font-black text-bakeryDark">🏆 成績公告/查詢（一行一位同學）</div>
+          <div>
+            <label class="block text-xs font-bold text-bakery mb-1">🥇 小小學霸榜（學科模擬測驗優良）</label>
+            <textarea id="edit-honor-1" rows="3" class="w-full px-3 py-2 rounded-xl border-2 border-wheatDark bg-white text-sm text-bakeryDark leading-relaxed"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-bakery mb-1">👨‍🍳 認真操作榜（術科練習之星）</label>
+            <textarea id="edit-honor-2" rows="3" class="w-full px-3 py-2 rounded-xl border-2 border-wheatDark bg-white text-sm text-bakeryDark leading-relaxed"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-bakery mb-1">🚀 閃亮進步榜（最佳進步獎）</label>
+            <textarea id="edit-honor-3" rows="3" class="w-full px-3 py-2 rounded-xl border-2 border-wheatDark bg-white text-sm text-bakeryDark leading-relaxed"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t-2 border-wheat flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="logoutAdmin()"
+          class="px-4 py-2.5 rounded-2xl bg-berry hover:bg-berryDark text-berryDark hover:text-white font-bold text-sm transition">
+          登出管理者
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeAdminEditModal()"
+            class="px-4 py-2.5 rounded-2xl bg-wheat hover:bg-wheatDark text-bakery font-bold text-sm transition">
+            取消
+          </button>
+          <button type="button" onclick="saveAdminNews()"
+            class="px-5 py-2.5 rounded-2xl bg-bakery hover:bg-bakeryDark text-white font-black text-sm shadow transition">
+            💾 儲存並更新
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Navigation Tabs
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`section-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (!btn.dataset.tab) return;
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'nav-tab flex items-center gap-1.5 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-bakery text-white border-bakery shadow-md';
+        } else {
+          btn.className = 'nav-tab flex items-center gap-1.5 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 3. Generic Info Modal
+    function openModal(title, htmlContent) {
+      document.getElementById('modal-title').innerText = title;
+      document.getElementById('modal-content').innerHTML = htmlContent;
+      const modal = document.getElementById('info-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('info-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('info-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeModal();
+    });
+
+    // 4. PPT Presentations Data & Render (16 PPTs)
+    const pptPresentations = [
+      { category: '項目一', badge: 'bg-mint text-mintDark', emoji: '🍕', gradient: 'from-emerald-100 to-mint', title: '項目一：產品分類', file: '項目一.pptx', pages: 29, embedUrl: 'https://docs.google.com/presentation/d/e/2PACX-1vTSzIbI3uJNy3dP089wWWvUA7rmhtAU3-Y0tyoVbJJNjJbI1vlOSihM-mqxY6ewKN6pHkODmzlqTkdU/pubembed?start=false&loop=false&delayms=3000', downloadUrl: 'https://docs.google.com/presentation/d/16FrO_kDmuYpBBRXEzEvqkBXmdLe-lVkY_PRnizYH3qM/edit?usp=sharing', desc: '共 28 題，認識比薩、鬆餅、蛋糕三大類、硬式麵包、派類與餅乾分類。', highlights: '• <strong>戚風類</strong>：適合鮮奶油蛋糕、冰淇淋蛋糕<br>• <strong>天使蛋糕</strong>：麵糊理想比重最輕<br>• <strong>水果蛋糕</strong>：烤溫最低、用高筋麵粉撐住水果重量<br>• <strong>高筋麵粉</strong>：做麵包、白土司、法國麵包<br>• <strong>奶油空心餅（泡芙）</strong>：麵糊須經加熱熬煮<br>• <strong>開口笑</strong>：油炸完成，不需經烤焙過程' },
+      { category: '項目二', badge: 'bg-honey text-honeyDark', emoji: '🌾', gradient: 'from-amber-100 to-wheat', title: '項目二：原料之選用 (1-30題)', file: '項目二(1-31).pptx', pages: 30, embedUrl: 'https://docs.google.com/presentation/d/e/2PACX-1vRgtxshDnL17qhpKkKwrJk0ZnPMQLEh8_VHXtuiJQk4z-LInanjgVXQ1nn8TgCuHGUC7eFcd8605QT8/pubembed?start=false&loop=false&delayms=3000', downloadUrl: 'https://docs.google.com/presentation/d/1xTGFQ3awfs1fbqdP-29xpbh2GZHEe5_TPnTh5wWKTQg/edit?usp=sharing', desc: '糖的甜度、麵粉與油脂重量、天使蛋糕、塔塔粉、酵母換算與蛋白含水量。', highlights: '• <strong>甜度最低</strong>：乳糖<br>• <strong>重量常識</strong>：白油每桶 16 公斤、奶粉 2.2 磅 = 1 公斤、國產麵粉每袋 22 公斤<br>• <strong>派皮用粉</strong>：中筋麵粉；<strong>天使蛋糕</strong>主原料：蛋白<br>• <strong>酵母換算</strong>：快速酵母用量 = 新鮮酵母的 1/3<br>• <strong>蛋白含水量</strong>：88%' },
+      { category: '項目二', badge: 'bg-honey text-honeyDark', emoji: '🍫', gradient: 'from-orange-100 to-wheat', title: '項目二：原料之選用 (31-60題)', file: '項目二(31-60).pptx', pages: 31, embedUrl: 'https://docs.google.com/presentation/d/e/2PACX-1vSBEQN3kZx7dvsbRkl4vWjrKTx511Blb9RceiohgBXkgNH0pv0bh0Z2v237Dp7vXXJ5vnyh1ICF00Bl/pubembed?start=false&loop=false&delayms=3000', downloadUrl: 'https://docs.google.com/presentation/d/1SenAaJFnzx0Dx7Rp6QZB7rX-Yce96QTivozsq7B2khU/edit?usp=sharing', desc: '巧克力融化、蛋黃功能、糖與油對麵包的影響、乳化劑、控制發酵與防腐劑。', highlights: '• <strong>巧克力融化</strong>：隔水加熱<br>• <strong>蛋黃</strong>：具乳化作用，含水量 50～55%<br>• <strong>糖與油</strong>：糖讓表皮顏色加深；油脂讓表皮柔軟<br>• <strong>食鹽</strong>：控制發酵最有效的原料<br>• <strong>油炸用油</strong>：發煙點 200℃ 以上<br>• <strong>麵包防腐劑</strong>：丙酸鈣' },
+      { category: '項目二', badge: 'bg-honey text-honeyDark', emoji: '🧁', gradient: 'from-yellow-100 to-wheat', title: '項目二：原料之選用 (61-90題)', file: '項目二(61-90).pptx', pages: 31, embedUrl: 'https://docs.google.com/presentation/d/e/2PACX-1vSI4Wgw-jIm6T6XkMYbpP-9HpgpDYJBHaxKOcpIkTvfZvb9M3SRRl-lQRIKDKb8hZuFsrU29SEciKa6/pubembed?start=false&loop=false&delayms=3000', downloadUrl: 'https://docs.google.com/presentation/d/1fKgSHazoYNVoyp40XSE2sIqAWsrYyONknCiHAVMtbyU/edit?usp=sharing', desc: '蛋糕防腐劑、新鮮酵母保存、油脂烤酥性、發粉種類、全麥麵包與中型雞蛋重量。', highlights: '• <strong>蛋糕防腐劑</strong>：丙酸鈉<br>• <strong>新鮮酵母</strong>：貯存溫度 2～10℃<br>• <strong>烤酥性最大</strong>：豬油；<strong>丹麥裹入油</strong>：瑪琪琳<br>• <strong>蛋糕用發粉</strong>：雙重反應發粉<br>• <strong>全麥麵包</strong>：全麥麵粉用量 20% 以上<br>• <strong>中型雞蛋去殼重</strong>：約 50 公克' },
+      { category: '項目二', badge: 'bg-honey text-honeyDark', emoji: '🥚', gradient: 'from-amber-100 to-honey', title: '項目二：原料之選用 (91-115題)', file: '項目二(91-115).pptx', pages: 26, embedUrl: 'https://docs.google.com/presentation/d/e/2PACX-1vRBpihgJhcFhhPt89qcMJLbBUL7N248gVooOU_mWGOnmqyMRdVHdbfuWAxfKSGVO9gkEe00Y0H9vwiY/pubembed?start=false&loop=false&delayms=3000', downloadUrl: 'https://docs.google.com/presentation/d/1Sj-7DESupXyKxhYE4IXO6bVjUgYy0JPrU60o0n-NWzs/edit?usp=sharing', desc: '小麥構造與製粉、乳化劑 HLB、轉化糖漿、鮮奶油溫度、發粉與膠凍原料。', highlights: '• <strong>胚乳</strong>：佔小麥穀粒 83%<br>• <strong>維生素C改良劑</strong>：熟成作用<br>• <strong>蛋白脂肪含量</strong>：0%；<strong>鮮奶油牛奶溫度</strong>：10℃ 以下<br>• <strong>發粉產氣量</strong>：不能低於重量的 12%<br>• <strong>棉花糖膠凍</strong>：動物膠' },
+      { category: '項目二', badge: 'bg-honey text-honeyDark', emoji: '🔬', gradient: 'from-orange-100 to-honey', title: '項目二：原料之選用 (116-134題)', file: '項目二(116-134).pptx', pages: 20, embedUrl: 'https://docs.google.com/presentation/d/e/2PACX-1vTQQ5fdGLRTnCUkJVS_nTCA32DFvOXtYEuonWnYEsENSoS26GiUEm7rnqM5--zgc2pj52nphIjOkZo-/pubembed?start=false&loop=false&delayms=3000', downloadUrl: 'https://docs.google.com/presentation/d/1F_uC-l2XDP9X155UpOtXZoCfW3KOUW9cRLyiaZVLYIs/edit?usp=sharing', desc: '麵粉測定儀器、澱粉糖漿 D.E.值、糖吸濕性、雞蛋 pH 值、小蘇打與慢性發粉。', highlights: '• <strong>吸水量儀器</strong>：Farinograph<br>• <strong>吸濕性最小</strong>：砂糖；<strong>發酵最慢</strong>：麥芽糖<br>• <strong>新鮮雞蛋 pH 值</strong>：約 7.6<br>• <strong>小蘇打</strong>：鹼性鹽<br>• <strong>小西餅膨脹因素</strong>：不包含酵母' },
+      { category: '項目三', badge: 'bg-wheat text-bakery', emoji: '🥣', gradient: 'from-amber-100 to-wheat', title: '項目三：產品製作 (1-31題)', file: '項目三(1-31)).pptx', pages: 31, embedUrl: 'https://docs.google.com/presentation/d/e/2PACX-1vTSwkRJh-Rht_j3LF6Bd0awulvGJUJqCmVUbDUUgAxiK_RinO2HGw7StLm5Nr-orX-mwx7Xhp80eqGq/pubembed?start=false&loop=false&delayms=3000', downloadUrl: 'https://docs.google.com/presentation/d/1f_7f0KaW1pvDcbw8yfzXDtay7kmIT1qkE8qU5RwXpIQ/edit?usp=sharing', desc: '烤盤空盤處理、蒸烤布丁、鬆餅摺疊、蛋白乾性發泡、拌打器選用與麵包發酵。', highlights: '• <strong>烤盤不滿一盤</strong>：空盤處墊打濕的白紙<br>• <strong>派皮取出易碎</strong>：派皮過熱取出<br>• <strong>蛋白山峰狀不彎曲</strong>：乾性發泡<br>• <strong>天使蛋糕</strong>：不得沾上任何油脂<br>• <strong>發酵過程 pH 值</strong>：會下降' },
+      { category: '項目三', badge: 'bg-wheat text-bakery', emoji: '🍰', gradient: 'from-orange-100 to-wheat', title: '項目三：產品製作 (32-61題)', file: '項目三(32-61).pptx', pages: 30, embedUrl: 'https://docs.google.com/presentation/d/e/2PACX-1vSlYpZzTFgmuQGT7TdAxnc4ZTRPCP2Xfg-iQnaXyegDNjQQvmJpGih4A_XB7ewXviav1JLwJpoS0mdc/pubembed?start=false&loop=false&delayms=3000', downloadUrl: 'https://docs.google.com/presentation/d/14jXoG7bLIY7eXuOA0YXoiXE_xI_LpypkvvEv6qfgIk4/edit?usp=sharing', desc: '發酵產物、烤爐比較、烘焙百分比計算、蘇打餅乾、泡芙與小西餅烤焙原則。', highlights: '• <strong>蘇打餅乾中種</strong>：捲起階段；<strong>瑪琍餅乾</strong>：完成階段<br>• <strong>鬆餅膨大主因</strong>：水蒸氣<br>• <strong>小西餅烤焙原則</strong>：高溫短時間<br>• <strong>道納司油溫</strong>：180～190℃' },
+      { category: '項目三', badge: 'bg-wheat text-bakery', emoji: '🥐', gradient: 'from-amber-100 to-honey', title: '項目三：產品製作 (62-90題)', file: '項目三(62-90).pptx', pages: 31, embedUrl: 'https://docs.google.com/presentation/d/e/2PACX-1vRkGSL7RcPYcOFVJUv5OPQdRboJxx4OnkvTqvBkNX4mfKTx4u-Mf2lKPd_Ygu9ivlmwZicVY3VjhOiX/pubembed?start=false&loop=false&delayms=3000', downloadUrl: 'https://docs.google.com/presentation/d/1JybhfEdTj-rdVmvuZEcjc-B7083qAVy36U9qAnAxwJ0/edit?usp=sharing', desc: '烤焙損耗率、丹麥冷藏溫度、蛋白濕性發泡、奶油空心餅問題與派皮整型。', highlights: '• <strong>丹麥冷藏溫度</strong>：0～5℃<br>• <strong>蛋白拌合最佳階段</strong>：濕性發泡<br>• <strong>烤焙用具貯放前</strong>：洗淨烤乾<br>• <strong>派皮過度收縮</strong>：揉捏整型過久' },
+      { category: '項目三', badge: 'bg-wheat text-bakery', emoji: '🍩', gradient: 'from-yellow-100 to-wheat', title: '項目三：產品製作 (92-121題)', file: '項目三(92-121).pptx', pages: 31, embedUrl: 'https://docs.google.com/presentation/d/e/2PACX-1vQFC8tXKJdW3GtexqT_YgGCQqxFSqUqo_ibYMPXCsZ0gBRYK7T-HrdVE0bu4tV2Y_uoLMohWgBdj5Yz/pubembed?start=false&loop=false&delayms=3000', downloadUrl: 'https://docs.google.com/presentation/d/1GcbqN4NUtl02ipC3oP1B7x5DioUCo-NpBh_UOwAt6lY/edit?usp=sharing', desc: '鬆餅油脂比例、道納司、慕斯、翻糖、法國麵包烤溫、烤盤容積計算與戚風攪拌。', highlights: '• <strong>鬆餅油脂總量</strong>：100%<br>• <strong>慕斯原料</strong>：鮮奶油、吉利丁、果汁<br>• <strong>法國麵包烤溫</strong>：230℃（蒸汽烤爐）<br>• <strong>天使蛋糕烘焙</strong>：不可擦防粘油' },
+      { category: '項目三', badge: 'bg-wheat text-bakery', emoji: '🥧', gradient: 'from-orange-100 to-honey', title: '項目三：產品製作 (122-151題)', file: '項目三(122-151).pptx', pages: 31, embedUrl: 'https://docs.google.com/presentation/d/e/2PACX-1vStDGtUU2aihNT1J3TJc0TPUza2kXXcTQa7qR3Z60FZmOn8aK3mr4FmfpVNBcLBj9Gxqhc2HAwc87V9/pubembed?start=false&loop=false&delayms=3000', downloadUrl: 'https://docs.google.com/presentation/d/17zBYThKPYFQch2g4zfKc_Anugwi6W5IGmjwu13ROJD8/edit?usp=sharing', desc: '海綿收縮預防、蛋糕熟度判斷、丹麥整形環境、翻麵目的、泡芙膨大劑與爐溫影響。', highlights: '• <strong>減少海綿收縮</strong>：烤焙時間避免過久<br>• <strong>蛋糕熟度判斷</strong>：探針試探或手輕拍<br>• <strong>派皮堅韌不酥</strong>：麵糰拌合太久' },
+      { category: '項目三', badge: 'bg-wheat text-bakery', emoji: '🍪', gradient: 'from-amber-100 to-wheat', title: '項目三：產品製作 (152-165題)', file: '項目三(152-165).pptx', pages: 15, embedUrl: 'https://docs.google.com/presentation/d/e/2PACX-1vR0791ID-J2NbkcrlI7ex9gXmfDYu_GhoJ3ccJBqNpheeSvKvLP_52fsBiap15gpjQuKV4PIxgP2aUK/pubembed?start=false&loop=false&delayms=3000', downloadUrl: 'https://docs.google.com/presentation/d/1QvRRcs7oRQRJMSRHEmW8jsX4DYlNUZ6oLa9qtIWvB9k/edit?usp=sharing', desc: '天使蛋糕降低韌性、發酵 pH 值變化、餅乾打孔原因、收縮率與裂痕特性。', highlights: '• <strong>降低蛋白韌性</strong>：增加糖量<br>• <strong>發酵後 pH 值</strong>：下降<br>• <strong>調味餅乾加粉時機</strong>：出烤爐噴油後' },
+      { category: '項目四', badge: 'bg-purple-100 text-purple-800', emoji: '🔍', gradient: 'from-purple-100 to-pink-50', title: '項目四：品質鑑定 (1-25題)', file: '項目四(1-25).pptx', pages: 26, embedUrl: 'https://docs.google.com/presentation/d/e/2PACX-1vSzj6xomCBE-jjHiAqfZtUcpjlbHaGeyo3QbQzfM29qJu70RiUEzKRomzEWOxjk_FdihWzolkCYtlI_/pubembed?start=false&loop=false&delayms=3000', downloadUrl: 'https://docs.google.com/presentation/d/1sBLi2HCKp5_rnu63HOOi3Q4hvPZQnJZ9OEquhECD9lg/edit?usp=sharing', desc: '布丁結粒、戚風收縮、澱粉老化、餐包與土司評定、蛋糕水線與瑪琍餅乾裂痕。', highlights: '• <strong>牛奶布丁結粒</strong>：粉與水拌不均勻<br>• <strong>白麵包內部評分</strong>：佔總分 70%<br>• <strong>蛋糕表面白色斑點</strong>：糖顆粒太粗' },
+      { category: '項目四', badge: 'bg-purple-100 text-purple-800', emoji: '✅', gradient: 'from-indigo-100 to-purple-50', title: '項目四：品質鑑定 (26-50題)', file: '項目四(26-50).pptx', pages: 26, embedUrl: 'https://docs.google.com/presentation/d/e/2PACX-1vSpoSCthK6yR0BWd92XwbO8pH9W0to7nXuIzksLhvPq2FzD63naUbUudZ7a66RCUnQtEzJXZMnM2oQ0/pubembed?start=false&loop=false&delayms=3000', downloadUrl: 'https://docs.google.com/presentation/d/1y3Nkb2qkqLDboOGfUywuPE_BqLLEkwDODL89H6PmNfo/edit?usp=sharing', desc: '法國麵包品質、土司顏色淺、鹽對體積影響、帶蓋土司出角、底部凹入與火山裂開。', highlights: '• <strong>法國麵包品質</strong>：表皮脆而內部柔軟<br>• <strong>土司出角</strong>：最後發酵時間太久<br>• <strong>戚風底部凹入</strong>：底火太強' },
+      { category: '項目五', badge: 'bg-berry text-berryDark', emoji: '📦', gradient: 'from-rose-100 to-berry', title: '項目五：烘焙食品之包裝', file: '項目五.pptx', pages: 41, embedUrl: 'https://docs.google.com/presentation/d/e/2PACX-1vSAV7aLq7w2nJ7NdttGZCiPbNb5EcM6THYUB37d9i9Ce4uCyAanalocIuwTHD300cUU2TAqXE_WVJRA/pubembed?start=false&loop=false&delayms=3000', downloadUrl: 'https://docs.google.com/presentation/d/16wWoqbdpEfvpSdlrP5BYssLW-maVtYosmKuAAGkq8i8/edit?usp=sharing', desc: '共 36 題，殺菌軟袋、鋁箔積層、聚乙烯(PE)、保麗龍(PS)、包裝標示與耐熱性。', highlights: '• <strong>鋁箔積層</strong>：殺菌軟袋、餅乾、耐熱佳、不能微波<br>• <strong>聚乙烯 (PE)</strong>：容易熱封、耐低溫、透濕度最低<br>• <strong>一般食品標示</strong>：不能標示「療效」' },
+      { category: '項目六', badge: 'bg-mint text-mintDark', emoji: '❄️', gradient: 'from-teal-100 to-mint', title: '項目六：食物之貯存', file: '項目六.pptx', pages: 56, embedUrl: 'https://docs.google.com/presentation/d/e/2PACX-1vTIGgeyrtlPXWV6mauLR5__odnCL9mBQlMw7jBAdZ2suWAFOJTy_iRMYW8nEwDdhLY-mNkpK6lY7jjD/pubembed?start=false&loop=false&delayms=3000', downloadUrl: 'https://docs.google.com/presentation/d/1j37JykOSdCHoV34f7Yb4wpO9KOiNVjCDeCQaKok2XIM/edit?usp=sharing', desc: '共 55 題，冷藏/冷凍/熱藏溫度、麵粉與蛋類保存、麵包老化與食物中毒菌。', highlights: '• <strong>冷藏</strong>：7℃以下；<strong>冷凍</strong>：-18℃以下；<strong>熱藏</strong>：65℃以上<br>• <strong>麵粉貯存</strong>：18～24℃、濕度 55～65%、不可靠牆<br>• <strong>雞蛋食物中毒菌</strong>：沙門氏桿菌' }
+    ];
+
+    function filterPPT(category) {
+      document.querySelectorAll('.ppt-filter-btn').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.className = 'ppt-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-bakery text-white border-bakery shadow-sm';
+        } else {
+          btn.className = 'ppt-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat';
+        }
+      });
+      renderPPTCards(category);
+    }
+
+    function renderPPTCards(selectedCat = 'all') {
+      const grid = document.getElementById('ppt-cards-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const items = selectedCat === 'all' ? pptPresentations : pptPresentations.filter(p => p.category === selectedCat);
+      items.forEach((ppt) => {
+        const realIdx = pptPresentations.indexOf(ppt);
+        const card = document.createElement('div');
+        card.className = 'bg-white border-2 border-wheatDark rounded-3xl overflow-hidden bake-card flex flex-col';
+        card.innerHTML = `
+          <div class="bg-gradient-to-br ${ppt.gradient} p-6 flex items-center justify-center text-6xl border-b-2 border-wheat">${ppt.emoji}</div>
+          <div class="p-5 flex-1 flex flex-col">
+            <span class="inline-block w-fit ${ppt.badge} text-xs font-black px-3 py-1 rounded-full mb-2">${ppt.category}</span>
+            <h4 class="text-lg font-black text-bakeryDark mb-2">${ppt.title}</h4>
+            <p class="text-sm text-bakeryLight mb-4 flex-1 leading-relaxed">${ppt.desc}</p>
+            <div class="text-xs font-bold text-bakery mb-4">📄 ${ppt.file} ｜ 共 ${ppt.pages} 頁</div>
+            <div class="flex flex-col gap-2">
+              <button type="button" onclick="openPPTModal(${realIdx})"
+                class="w-full py-2.5 px-4 bg-bakery hover:bg-bakeryDark text-white font-bold rounded-2xl shadow transition text-center text-sm sm:text-base">
+                📊 內嵌操作簡報
+              </button>
+              <a href="${ppt.downloadUrl}" target="_blank" rel="noopener noreferrer"
+                class="w-full py-2.5 px-4 bg-mint hover:bg-mintDark text-mintDark hover:text-white font-bold rounded-2xl border border-mintDark/30 transition text-center text-sm sm:text-base">
+                ↗ 開啟／下載簡報
+              </a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openPPTModal(idx) {
+      const ppt = pptPresentations[idx];
+      if (!ppt) return;
+      document.getElementById('ppt-modal-title').innerText = `${ppt.title}（${ppt.pages} 頁）`;
+      document.getElementById('ppt-placeholder-file').innerText = ppt.file;
+      document.getElementById('ppt-view-notes').innerHTML = ppt.highlights;
+
+      const iframe = document.getElementById('ppt-modal-iframe');
+      const placeholder = document.getElementById('ppt-embed-placeholder');
+      if (ppt.embedUrl) {
+        iframe.src = ppt.embedUrl;
+        iframe.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      } else {
+        iframe.src = '';
+        iframe.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+      document.getElementById('ppt-modal-download-btn').href = ppt.downloadUrl;
+      document.getElementById('ppt-modal-download-btn-mobile').href = ppt.downloadUrl;
+
+      switchPPTModalMode('slide');
+      const modal = document.getElementById('ppt-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function switchPPTModalMode(mode) {
+      const tabSlide = document.getElementById('ppt-tab-slide');
+      const tabNotes = document.getElementById('ppt-tab-notes');
+      const viewSlide = document.getElementById('ppt-view-slide');
+      const viewNotes = document.getElementById('ppt-view-notes');
+      if (mode === 'slide') {
+        tabSlide.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-bakery text-white transition';
+        tabNotes.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-wheat text-bakery hover:bg-wheatDark transition';
+        viewSlide.classList.remove('hidden');
+        viewNotes.classList.add('hidden');
+      } else {
+        tabNotes.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-bakery text-white transition';
+        tabSlide.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-wheat text-bakery hover:bg-wheatDark transition';
+        viewNotes.classList.remove('hidden');
+        viewSlide.classList.add('hidden');
+      }
+    }
+
+    function closePPTModal() {
+      const modal = document.getElementById('ppt-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('ppt-modal-iframe').src = '';
+    }
+
+    document.getElementById('ppt-modal').addEventListener('click', function (e) {
+      if (e.target === this) closePPTModal();
+    });
+
+    // 4b. Wordwall Games Data & Render (18 games)
+    const wordwallGames = [
+      { category: '項目一', title: '項目一', badge: 'bg-mint text-mintDark', emoji: '🍕', link: 'https://wordwall.net/play/126254/295/168?wwmethod=link', embed: 'https://wordwall.net/embed/play/126254/295/168' },
+      { category: '項目二', title: '項目二 (1-31)', badge: 'bg-honey text-honeyDark', emoji: '🌾', link: 'https://wordwall.net/play/126254/445/604?wwmethod=link', embed: 'https://wordwall.net/embed/play/126254/445/604' },
+      { category: '項目二', title: '項目二 (32-60)', badge: 'bg-honey text-honeyDark', emoji: '🍫', link: 'https://wordwall.net/play/126254/569/783?wwmethod=link', embed: 'https://wordwall.net/embed/play/126254/569/783' },
+      { category: '項目二', title: '項目二 (61-90)', badge: 'bg-honey text-honeyDark', emoji: '🧁', link: 'https://wordwall.net/play/126254/711/710?wwmethod=link', embed: 'https://wordwall.net/embed/play/126254/711/710' },
+      { category: '項目二', title: '項目二 (91-115)', badge: 'bg-honey text-honeyDark', emoji: '🥚', link: 'https://wordwall.net/play/126254/883/461?wwmethod=link', embed: 'https://wordwall.net/embed/play/126254/883/461' },
+      { category: '項目二', title: '項目二 (116-134)', badge: 'bg-honey text-honeyDark', emoji: '🔬', link: 'https://wordwall.net/play/126255/075/908?wwmethod=link', embed: 'https://wordwall.net/embed/play/126255/075/908' },
+      { category: '項目三', title: '項目三 1-30', badge: 'bg-wheat text-bakery', emoji: '🥣', link: 'https://wordwall.net/play/125079/109/119?wwmethod=link', embed: 'https://wordwall.net/embed/play/125079/109/119' },
+      { category: '項目三', title: '項目三 31-61', badge: 'bg-wheat text-bakery', emoji: '🍰', link: 'https://wordwall.net/play/125651/908/838?wwmethod=link', embed: 'https://wordwall.net/embed/play/125651/908/838' },
+      { category: '項目三', title: '項目三 62-92', badge: 'bg-wheat text-bakery', emoji: '🥐', link: 'https://wordwall.net/play/125650/668/562?wwmethod=link', embed: 'https://wordwall.net/embed/play/125650/668/562' },
+      { category: '項目三', title: '項目三 92-121', badge: 'bg-wheat text-bakery', emoji: '🍩', link: 'https://wordwall.net/play/125651/538/499?wwmethod=link', embed: 'https://wordwall.net/embed/play/125651/538/499' },
+      { category: '項目三', title: '項目三 121-150', badge: 'bg-wheat text-bakery', emoji: '🥧', link: 'https://wordwall.net/play/126113/435/265?wwmethod=link', embed: 'https://wordwall.net/embed/play/126113/435/265' },
+      { category: '項目三', title: '項目三 152-165', badge: 'bg-wheat text-bakery', emoji: '🍪', link: 'https://wordwall.net/play/126254/063/905?wwmethod=link', embed: 'https://wordwall.net/embed/play/126254/063/905' },
+      { category: '項目四', title: '項目四 (1-25)', badge: 'bg-purple-100 text-purple-800', emoji: '🔍', link: 'https://wordwall.net/play/126255/239/491?wwmethod=link', embed: 'https://wordwall.net/embed/play/126255/239/491' },
+      { category: '項目四', title: '項目四 (26-50)', badge: 'bg-purple-100 text-purple-800', emoji: '✅', link: 'https://wordwall.net/play/126255/347/991?wwmethod=link', embed: 'https://wordwall.net/embed/play/126255/347/991' },
+      { category: '項目五', title: '項目五 (1-17)', badge: 'bg-berry text-berryDark', emoji: '📦', link: 'https://wordwall.net/play/126255/660/233?wwmethod=link', embed: 'https://wordwall.net/embed/play/126255/660/233' },
+      { category: '項目五', title: '項目五 (18-37)', badge: 'bg-berry text-berryDark', emoji: '🛍️', link: 'https://wordwall.net/play/126255/803/683?wwmethod=link', embed: 'https://wordwall.net/embed/play/126255/803/683' },
+      { category: '項目六', title: '項目六 (1-25)', badge: 'bg-mint text-mintDark', emoji: '❄️', link: 'https://wordwall.net/play/126255/999/319?wwmethod=link', embed: 'https://wordwall.net/embed/play/126255/999/319' },
+      { category: '項目六', title: '項目六 (26-55)', badge: 'bg-mint text-mintDark', emoji: '🧊', link: 'https://wordwall.net/play/126256/396/420?wwmethod=link', embed: 'https://wordwall.net/embed/play/126256/396/420' }
+    ];
+
+    function filterGames(category) {
+      document.querySelectorAll('.game-filter-btn').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.className = 'game-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-bakery text-white border-bakery shadow-sm';
+        } else {
+          btn.className = 'game-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat';
+        }
+      });
+      renderGameCards(category);
+    }
+
+    function renderGameCards(selectedCat = 'all') {
+      const grid = document.getElementById('game-cards-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const items = selectedCat === 'all' ? wordwallGames : wordwallGames.filter(g => g.category === selectedCat);
+      items.forEach((game) => {
+        const realIdx = wordwallGames.indexOf(game);
+        const card = document.createElement('div');
+        card.className = 'bg-white border-2 border-wheatDark rounded-3xl p-5 bake-card flex flex-col justify-between gap-4';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="inline-block ${game.badge} text-xs font-black px-3 py-1 rounded-full">${game.category}</span>
+              <span class="text-2xl">${game.emoji}</span>
+            </div>
+            <h4 class="text-lg font-black text-bakeryDark">${game.title}</h4>
+            <p class="text-xs font-bold text-bakeryLight mt-1">Wordwall 互動遊戲練習</p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <button type="button" onclick="openGameModal(${realIdx})"
+              class="w-full py-2.5 bg-bakery hover:bg-bakeryDark text-white font-bold rounded-2xl shadow transition text-sm sm:text-base">
+              🎮 直接在網頁玩
+            </button>
+            <a href="${game.link}" target="_blank" rel="noopener noreferrer"
+              class="w-full py-2.5 bg-mint hover:bg-mintDark text-mintDark hover:text-white font-bold rounded-2xl border border-mintDark/30 transition text-center text-sm sm:text-base">
+              ↗ 開新視窗挑戰
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openGameModal(idx) {
+      const game = wordwallGames[idx];
+      if (!game) return;
+      document.getElementById('game-modal-title').innerText = `遊戲評量：${game.title}`;
+      document.getElementById('game-modal-iframe').src = game.embed;
+      document.getElementById('game-modal-open-btn').href = game.link;
+      document.getElementById('game-modal-open-btn-mobile').href = game.link;
+      const modal = document.getElementById('game-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGameModal() {
+      const modal = document.getElementById('game-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('game-modal-iframe').src = '';
+    }
+
+    document.getElementById('game-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeGameModal();
+    });
+
+    // 5. Past Exams Data & Render (106-115, 10 PDFs)
+    const pastExams = [
+      { year: '115', title: '115 年度 烘焙食品－麵包丙級', file: '115.pdf', pages: 3, fileId: '1bCMGBFTSpnupZlUz2rYzSSAh0WNDx5UH' },
+      { year: '114', title: '114 年度 烘焙食品－麵包丙級', file: '114.pdf', pages: 3, fileId: '1fCPYg8wEr3_lglI0vaEG0aLdRwCaNtnT' },
+      { year: '113', title: '113 年度 烘焙食品－麵包丙級', file: '113.pdf', pages: 3, fileId: '1aULb7a7bvYa7wlc_sjQkkWpPazHYLJnu' },
+      { year: '112', title: '112 年度 烘焙食品－麵包丙級', file: '112.pdf', pages: 3, fileId: '1gYJq5XDRJ7T4W2NwWOdyzxU8tWT3p3XG' },
+      { year: '111', title: '111 年度 烘焙食品－麵包丙級', file: '111.pdf', pages: 4, fileId: '1MNOlSloB7pd59oobH3VIEG-jqSyy7r8i' },
+      { year: '110', title: '110 年度 烘焙食品－麵包丙級', file: '110.pdf', pages: 3, fileId: '1ejMgQCl_SfmWPGHc1qMAOKhRnQ5echC4' },
+      { year: '109', title: '109 年度 烘焙食品－麵包丙級', file: '109.pdf', pages: 4, fileId: '17TybqWRdk54bRqCi5t5onUrMpHknaEna' },
+      { year: '108', title: '108 年度 烘焙食品－麵包丙級', file: '108.pdf', pages: 3, fileId: '1uPDDeQvfCZjO2X9jfY0o1HOykFhmFLEt' },
+      { year: '107', title: '107 年度 烘焙食品－麵包丙級', file: '107.pdf', pages: 4, fileId: '1OdYlL9SEcs6bUayyUGzW_M31kAyCBBiq' },
+      { year: '106', title: '106 年度 烘焙食品－麵包丙級', file: '106.pdf', pages: 4, fileId: '1jD98aHltoeYlk8ky-8WOySQ9N3cjt9VF' }
+    ];
+
+    function renderPastExams() {
+      const grid = document.getElementById('exam-cards-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      pastExams.forEach((exam, idx) => {
+        const viewUrl = `https://drive.google.com/file/d/${exam.fileId}/view?usp=drive_link`;
+        const card = document.createElement('div');
+        card.className = 'bg-white border-2 border-wheatDark rounded-3xl p-5 bake-card flex flex-col justify-between gap-4';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="inline-block bg-honey text-honeyDark text-xs font-black px-3 py-1 rounded-full">${exam.year} 年度</span>
+              <span class="text-xs font-bold text-bakeryLight">共 ${exam.pages} 頁 ｜ 80 題</span>
+            </div>
+            <h4 class="text-lg font-black text-bakeryDark">${exam.title}</h4>
+            <p class="text-xs font-bold text-bakeryLight mt-1">📄 ${exam.file}</p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <button type="button" onclick="openExamModal(${idx})"
+              class="w-full py-2.5 bg-bakery hover:bg-bakeryDark text-white font-bold rounded-2xl shadow transition text-sm sm:text-base">
+              👁️ 預覽
+            </button>
+            <a href="${viewUrl}" target="_blank" rel="noopener noreferrer"
+              class="w-full py-2.5 bg-mint hover:bg-mintDark text-mintDark hover:text-white font-bold rounded-2xl border border-mintDark/30 transition text-center text-sm sm:text-base">
+              📥 下載 PDF
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openExamModal(idx) {
+      const exam = pastExams[idx];
+      if (!exam) return;
+      const embedUrl = `https://drive.google.com/file/d/${exam.fileId}/preview`;
+      const viewUrl = `https://drive.google.com/file/d/${exam.fileId}/view?usp=drive_link`;
+      document.getElementById('exam-modal-title').innerText = `${exam.title}（${exam.file}）`;
+      document.getElementById('exam-modal-iframe').src = embedUrl;
+      document.getElementById('exam-modal-download-btn').href = viewUrl;
+      document.getElementById('exam-modal-download-btn-mobile').href = viewUrl;
+      const modal = document.getElementById('exam-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeExamModal() {
+      const modal = document.getElementById('exam-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('exam-modal-iframe').src = '';
+    }
+
+    document.getElementById('exam-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeExamModal();
+    });
+
+    // 6. Theory Video Data, Render & Modal Helpers
+    const theoryVideos = [
+      { category: '項目一', title: '項目一：產品分類', badge: 'bg-mint text-mintDark', emoji: '🍕', bg: 'bg-bakery', fileId: '1kyqwkn0606AHkWl9UeDSYaM1YL2puDx1' },
+      { category: '項目二', title: '項目二：原料之選用 (1-30題)', badge: 'bg-honey text-honeyDark', emoji: '🌾', bg: 'bg-[#6E4F3A]', fileId: '10TVRQ12gJvYYkvTK97Q_kNi-ACWeMThD' },
+      { category: '項目二', title: '項目二：原料之選用 (31-60題)', badge: 'bg-honey text-honeyDark', emoji: '🍫', bg: 'bg-[#6E4F3A]', fileId: '1uTW1wyhWHfklJWVQvqn9tjcWKYdYgDpH' },
+      { category: '項目二', title: '項目二：原料之選用 (61-90題)', badge: 'bg-honey text-honeyDark', emoji: '🧁', bg: 'bg-[#6E4F3A]', fileId: '1UYs5exCz7lr_42WDUPWypSsP9Tz6HIOX' },
+      { category: '項目二', title: '項目二：原料之選用 (91-115題)', badge: 'bg-honey text-honeyDark', emoji: '🥚', bg: 'bg-[#6E4F3A]', fileId: '1S4_DKAZnHf7daim1lFtpHqM8ZQQUhBbF' },
+      { category: '項目二', title: '項目二：原料之選用 (116-134題)', badge: 'bg-honey text-honeyDark', emoji: '🔬', bg: 'bg-[#6E4F3A]', fileId: '1lpfdTkseuDz49fbDW_KPHIGw8N7ZfQlN' },
+      { category: '項目三', title: '項目三：產品製作 (1-31題)', badge: 'bg-wheat text-bakery', emoji: '🥣', bg: 'bg-[#8B5E3C]', fileId: '1d8BWAgDhlsoCqdCJ9Sc8s-OgLeaT1RCl' },
+      { category: '項目三', title: '項目三：產品製作 (32-61題)', badge: 'bg-wheat text-bakery', emoji: '🍰', bg: 'bg-[#8B5E3C]', fileId: '16lEKjttNDerA3D4XW3pHKad5xH0GzHmb' },
+      { category: '項目三', title: '項目三：產品製作 (62-90題)', badge: 'bg-wheat text-bakery', emoji: '🥐', bg: 'bg-[#8B5E3C]', fileId: '1F2fayRoztAv3EavdJ8hehylfio3oiw8f' },
+      { category: '項目三', title: '項目三：產品製作 (92-121題)', badge: 'bg-wheat text-bakery', emoji: '🍩', bg: 'bg-[#8B5E3C]', fileId: '1BAfGz4_T75Nyq2J48H_93NA5J7CDPlvj' },
+      { category: '項目三', title: '項目三：產品製作 (122-151題)', badge: 'bg-wheat text-bakery', emoji: '🥧', bg: 'bg-[#8B5E3C]', fileId: '1rR23LuLZR2D3qF0xCPcA16h37gXiadTD' },
+      { category: '項目三', title: '項目三：產品製作 (152-165題)', badge: 'bg-wheat text-bakery', emoji: '🍪', bg: 'bg-[#8B5E3C]', fileId: '1E9dt_4KBSfdTCTxU_Wth_bpswX5UocEx' },
+      { category: '項目四', title: '項目四：品質鑑定 (1-25題)', badge: 'bg-purple-100 text-purple-800', emoji: '🔍', bg: 'bg-[#5B4B6B]', fileId: '1Y3Lhm_M2bbwMrO7vfjS4zkqQjTELSR5E' },
+      { category: '項目四', title: '項目四：品質鑑定 (26-50題)', badge: 'bg-purple-100 text-purple-800', emoji: '✅', bg: 'bg-[#5B4B6B]', fileId: '1PdvCWGhp1LviNtpc55u5S8czn-XkRX0A' },
+      { category: '項目五', title: '項目五：烘焙食品之包裝', badge: 'bg-berry text-berryDark', emoji: '📦', bg: 'bg-[#7A4448]', fileId: '1h-GMKwn85sTAGvEgZVe57st1GMZDfvDk' },
+      { category: '項目六', title: '項目六：食物之貯存', badge: 'bg-mint text-mintDark', emoji: '❄️', bg: 'bg-[#4A6B5D]', fileId: '1omr7UTcPBMF5wXsAQyV5i0Zki1WhWmOf' }
+    ];
+
+    function filterVideos(category) {
+      document.querySelectorAll('.video-filter-btn').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.className = 'video-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-bakery text-white border-bakery shadow-sm';
+        } else {
+          btn.className = 'video-filter-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base transition border-2 bg-white text-bakery border-wheatDark hover:bg-wheat';
+        }
+      });
+      renderVideoCards(category);
+    }
+
+    function renderVideoCards(selectedCat = 'all') {
+      const grid = document.getElementById('video-cards-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const items = selectedCat === 'all' ? theoryVideos : theoryVideos.filter(v => v.category === selectedCat);
+      items.forEach((video) => {
+        const embedUrl = `https://drive.google.com/file/d/${video.fileId}/preview`;
+        const viewUrl = `https://drive.google.com/file/d/${video.fileId}/view?usp=drive_link`;
+        const card = document.createElement('div');
+        card.className = 'bg-white border-2 border-wheatDark rounded-3xl overflow-hidden bake-card flex flex-col';
+        card.innerHTML = `
+          <div class="relative ${video.bg} text-white h-36 flex items-center justify-center">
+            <span class="text-5xl">${video.emoji}</span>
+            <span class="absolute bottom-3 right-3 bg-black/70 text-white text-xs font-bold px-2.5 py-1 rounded-lg">學科講解</span>
+            <span class="absolute top-3 left-3 ${video.badge} text-xs font-black px-2.5 py-1 rounded-full">${video.category}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <h4 class="text-lg font-black text-bakeryDark mb-2">${video.title}</h4>
+            <p class="text-sm text-bakeryLight mb-4 flex-1">點擊下方按鈕即可在網頁內直接觀看教學影片，或開新視窗全螢幕學習！</p>
+            <div class="flex flex-col gap-2">
+              <button type="button" onclick="openVideoModal('${video.title}', '${embedUrl}', '${viewUrl}')"
+                class="w-full py-2.5 bg-bakery hover:bg-bakeryDark text-white font-bold rounded-2xl shadow transition text-sm sm:text-base">
+                ▶ 直接在網頁觀看
+              </button>
+              <a href="${viewUrl}" target="_blank" rel="noopener noreferrer"
+                class="w-full py-2.5 bg-mint hover:bg-mintDark text-mintDark hover:text-white font-bold rounded-2xl border border-mintDark/30 transition text-center text-sm sm:text-base">
+                ↗ 開新視窗觀看
+              </a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openVideoModal(title, embedUrl, viewUrl) {
+      document.getElementById('video-modal-title').innerText = `學科影片：${title}`;
+      document.getElementById('video-modal-iframe').src = embedUrl;
+      document.getElementById('video-modal-open-btn').href = viewUrl;
+      document.getElementById('video-modal-open-btn-mobile').href = viewUrl;
+      const modal = document.getElementById('video-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById('video-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('video-modal-iframe').src = '';
+    }
+
+    document.getElementById('video-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeVideoModal();
+    });
+
+    // 7. Admin Login & News Editor
+    const ADMIN_PASSWORD = '1234';
+    let isAdminLoggedIn = false;
+
+    function handleAdminButtonClick() {
+      if (isAdminLoggedIn) {
+        openAdminEditModal();
+      } else {
+        document.getElementById('admin-password-input').value = '';
+        document.getElementById('admin-login-error').classList.add('hidden');
+        const modal = document.getElementById('admin-login-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitAdminLogin() {
+      const pwd = document.getElementById('admin-password-input').value.trim();
+      if (pwd === ADMIN_PASSWORD) {
+        isAdminLoggedIn = true;
+        document.getElementById('btn-admin-label').innerText = '編輯公告';
+        document.getElementById('btn-admin-entry').className = 'mt-3 sm:mt-0 sm:absolute sm:right-4 sm:bottom-4 px-3 py-1.5 rounded-xl text-xs font-bold bg-mintDark hover:bg-emerald-800 text-white border border-mintDark shadow-sm transition inline-flex items-center gap-1';
+        closeAdminLoginModal();
+        openAdminEditModal();
+      } else {
+        document.getElementById('admin-login-error').classList.remove('hidden');
+      }
+    }
+
+    function openAdminEditModal() {
+      document.getElementById('edit-pinned-date').value = document.getElementById('news-pinned-date').innerText.trim();
+      document.getElementById('edit-pinned-title').value = document.getElementById('news-pinned-title').innerText.trim();
+      document.getElementById('edit-pinned-content').value = document.getElementById('news-pinned-content').innerText.trim();
+
+      document.getElementById('edit-practice-date').value = document.getElementById('news-practice-date').innerText.trim();
+      document.getElementById('edit-practice-title').value = document.getElementById('news-practice-title').innerText.trim();
+      const practiceItems = Array.from(document.querySelectorAll('#news-practice-list li')).map(li => li.innerText.trim());
+      document.getElementById('edit-practice-list').value = practiceItems.join('\n');
+
+      document.getElementById('edit-progress-date').value = document.getElementById('news-progress-date').innerText.trim();
+      document.getElementById('edit-progress-title').value = document.getElementById('news-progress-title').innerText.trim();
+      document.getElementById('edit-progress-content').value = document.getElementById('news-progress-content').innerText.trim();
+
+      document.getElementById('edit-honor-1').value = Array.from(document.querySelectorAll('#honor-list-1 li')).map(li => li.innerText.trim()).join('\n');
+      document.getElementById('edit-honor-2').value = Array.from(document.querySelectorAll('#honor-list-2 li')).map(li => li.innerText.trim()).join('\n');
+      document.getElementById('edit-honor-3').value = Array.from(document.querySelectorAll('#honor-list-3 li')).map(li => li.innerText.trim()).join('\n');
+
+      const modal = document.getElementById('admin-edit-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAdminEditModal() {
+      const modal = document.getElementById('admin-edit-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveAdminNews() {
+      document.getElementById('news-pinned-date').innerText = document.getElementById('edit-pinned-date').value.trim();
+      document.getElementById('news-pinned-title').innerText = document.getElementById('edit-pinned-title').value.trim();
+      document.getElementById('news-pinned-content').innerText = document.getElementById('edit-pinned-content').value.trim();
+
+      document.getElementById('news-practice-date').innerText = document.getElementById('edit-practice-date').value.trim();
+      document.getElementById('news-practice-title').innerText = document.getElementById('edit-practice-title').value.trim();
+      const listEl = document.getElementById('news-practice-list');
+      listEl.innerHTML = '';
+      document.getElementById('edit-practice-list').value.split('\n').forEach(line => {
+        const text = line.trim();
+        if (!text) return;
+        const li = document.createElement('li');
+        li.innerText = text;
+        listEl.appendChild(li);
+      });
+
+      document.getElementById('news-progress-date').innerText = document.getElementById('edit-progress-date').value.trim();
+      document.getElementById('news-progress-title').innerText = document.getElementById('edit-progress-title').value.trim();
+      document.getElementById('news-progress-content').innerText = document.getElementById('edit-progress-content').value.trim();
+
+      const updateHonorList = (inputId, listId) => {
+        const ul = document.getElementById(listId);
+        if (!ul) return;
+        ul.innerHTML = '';
+        document.getElementById(inputId).value.split('\n').forEach(line => {
+          const text = line.trim();
+          if (!text) return;
+          const li = document.createElement('li');
+          li.innerText = text;
+          ul.appendChild(li);
+        });
+      };
+      updateHonorList('edit-honor-1', 'honor-list-1');
+      updateHonorList('edit-honor-2', 'honor-list-2');
+      updateHonorList('edit-honor-3', 'honor-list-3');
+
+      closeAdminEditModal();
+      openModal('✅ 更新完成！', '<p>消息公告、實作提醒、本週進度與成績公告都已經成功更新囉！</p>');
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      document.getElementById('btn-admin-label').innerText = '管理者登入';
+      document.getElementById('btn-admin-entry').className = 'mt-3 sm:mt-0 sm:absolute sm:right-4 sm:bottom-4 px-3 py-1.5 rounded-xl text-xs font-bold bg-bakery hover:bg-bakeryDark text-white border border-bakery shadow-sm transition inline-flex items-center gap-1';
+      closeAdminEditModal();
+    }
+
+    document.getElementById('admin-login-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeAdminLoginModal();
+    });
+    document.getElementById('admin-edit-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeAdminEditModal();
+    });
+
+    // Initialize on load
+    window.onload = function () {
+      renderPPTCards('all');
+      renderVideoCards('all');
+      renderGameCards('all');
+      renderPastExams();
+    };
+  </script>
+</body>
+</html>
