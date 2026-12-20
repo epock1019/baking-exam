@@ -1227,26 +1227,22 @@
 
       const items = selectedCat === 'all' ? theoryVideos : theoryVideos.filter(v => v.category === selectedCat);
       items.forEach((video) => {
-        const embedUrl = `https://drive.google.com/file/d/${video.fileId}/preview`;
+        const realIdx = theoryVideos.indexOf(video);
         const viewUrl = `https://drive.google.com/file/d/${video.fileId}/view?usp=drive_link`;
         const card = document.createElement('div');
         card.className = 'bg-white border-2 border-wheatDark rounded-3xl overflow-hidden bake-card flex flex-col';
         card.innerHTML = `
-          <div class="relative ${video.bg} text-white h-36 flex items-center justify-center">
-            <span class="text-5xl">${video.emoji}</span>
-            <span class="absolute bottom-3 right-3 bg-black/70 text-white text-xs font-bold px-2.5 py-1 rounded-lg">學科講解</span>
-            <span class="absolute top-3 left-3 ${video.badge} text-xs font-black px-2.5 py-1 rounded-full">${video.category}</span>
-          </div>
+          <div class="${video.bg} p-6 flex items-center justify-center text-6xl text-white border-b-2 border-wheat">${video.emoji}</div>
           <div class="p-5 flex-1 flex flex-col">
-            <h4 class="text-lg font-black text-bakeryDark mb-2">${video.title}</h4>
-            <p class="text-sm text-bakeryLight mb-4 flex-1">點擊下方按鈕即可在網頁內直接觀看教學影片，或開新視窗全螢幕學習！</p>
+            <span class="inline-block w-fit ${video.badge} text-xs font-black px-3 py-1 rounded-full mb-2">${video.category}</span>
+            <h4 class="text-lg font-black text-bakeryDark mb-4 flex-1">${video.title}</h4>
             <div class="flex flex-col gap-2">
-              <button type="button" onclick="openVideoModal('${video.title}', '${embedUrl}', '${viewUrl}')"
-                class="w-full py-2.5 bg-bakery hover:bg-bakeryDark text-white font-bold rounded-2xl shadow transition text-sm sm:text-base">
-                ▶ 直接在網頁觀看
+              <button type="button" onclick="openVideoModal(${realIdx})"
+                class="w-full py-2.5 px-4 bg-bakery hover:bg-bakeryDark text-white font-bold rounded-2xl shadow transition text-center text-sm sm:text-base">
+                🎥 直接觀看影片
               </button>
               <a href="${viewUrl}" target="_blank" rel="noopener noreferrer"
-                class="w-full py-2.5 bg-mint hover:bg-mintDark text-mintDark hover:text-white font-bold rounded-2xl border border-mintDark/30 transition text-center text-sm sm:text-base">
+                class="w-full py-2.5 px-4 bg-mint hover:bg-mintDark text-mintDark hover:text-white font-bold rounded-2xl border border-mintDark/30 transition text-center text-sm sm:text-base">
                 ↗ 開新視窗觀看
               </a>
             </div>
@@ -1256,8 +1252,12 @@
       });
     }
 
-    function openVideoModal(title, embedUrl, viewUrl) {
-      document.getElementById('video-modal-title').innerText = `學科影片：${title}`;
+    function openVideoModal(idx) {
+      const video = theoryVideos[idx];
+      if (!video) return;
+      const embedUrl = `https://drive.google.com/file/d/${video.fileId}/preview`;
+      const viewUrl = `https://drive.google.com/file/d/${video.fileId}/view?usp=drive_link`;
+      document.getElementById('video-modal-title').innerText = video.title;
       document.getElementById('video-modal-iframe').src = embedUrl;
       document.getElementById('video-modal-open-btn').href = viewUrl;
       document.getElementById('video-modal-open-btn-mobile').href = viewUrl;
@@ -1277,9 +1277,63 @@
       if (e.target === this) closeVideoModal();
     });
 
-    // 7. Admin Login & News Editor
+    // 7. Admin Login & News Editor (with Google Sheets Cloud Sync)
     const ADMIN_PASSWORD = '2269';
+    const CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbwY2s5TIFY2DXsMyCQNFu2dNVKthXprABTzfaKMDUJlfXbiHHtCkN2QOJqdeZ8KJX19/exec';
     let isAdminLoggedIn = false;
+
+    function applyCloudData(data) {
+      if (!data || typeof data !== 'object') return;
+      if (data.pinnedDate) document.getElementById('news-pinned-date').innerText = data.pinnedDate;
+      if (data.pinnedTitle) document.getElementById('news-pinned-title').innerText = data.pinnedTitle;
+      if (data.pinnedContent) document.getElementById('news-pinned-content').innerText = data.pinnedContent;
+
+      if (data.practiceDate) document.getElementById('news-practice-date').innerText = data.practiceDate;
+      if (data.practiceTitle) document.getElementById('news-practice-title').innerText = data.practiceTitle;
+      if (data.practiceList) {
+        const listEl = document.getElementById('news-practice-list');
+        listEl.innerHTML = '';
+        String(data.practiceList).split('\n').forEach(line => {
+          const text = line.trim();
+          if (!text) return;
+          const li = document.createElement('li');
+          li.innerText = text;
+          listEl.appendChild(li);
+        });
+      }
+
+      if (data.progressDate) document.getElementById('news-progress-date').innerText = data.progressDate;
+      if (data.progressTitle) document.getElementById('news-progress-title').innerText = data.progressTitle;
+      if (data.progressContent) document.getElementById('news-progress-content').innerText = data.progressContent;
+
+      const updateHonorList = (raw, listId) => {
+        if (!raw) return;
+        const ul = document.getElementById(listId);
+        if (!ul) return;
+        ul.innerHTML = '';
+        String(raw).split('\n').forEach(line => {
+          const text = line.trim();
+          if (!text) return;
+          const li = document.createElement('li');
+          li.innerText = text;
+          ul.appendChild(li);
+        });
+      };
+      updateHonorList(data.honor1, 'honor-list-1');
+      updateHonorList(data.honor2, 'honor-list-2');
+      updateHonorList(data.honor3, 'honor-list-3');
+    }
+
+    async function loadCloudData() {
+      try {
+        const res = await fetch(CLOUD_API_URL + '?t=' + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+        applyCloudData(data);
+      } catch (err) {
+        console.warn('雲端資料載入失敗，維持預設內容：', err);
+      }
+    }
 
     function handleAdminButtonClick() {
       if (isAdminLoggedIn) {
@@ -1341,45 +1395,38 @@
       modal.classList.remove('flex');
     }
 
-    function saveAdminNews() {
-      document.getElementById('news-pinned-date').innerText = document.getElementById('edit-pinned-date').value.trim();
-      document.getElementById('news-pinned-title').innerText = document.getElementById('edit-pinned-title').value.trim();
-      document.getElementById('news-pinned-content').innerText = document.getElementById('edit-pinned-content').value.trim();
-
-      document.getElementById('news-practice-date').innerText = document.getElementById('edit-practice-date').value.trim();
-      document.getElementById('news-practice-title').innerText = document.getElementById('edit-practice-title').value.trim();
-      const listEl = document.getElementById('news-practice-list');
-      listEl.innerHTML = '';
-      document.getElementById('edit-practice-list').value.split('\n').forEach(line => {
-        const text = line.trim();
-        if (!text) return;
-        const li = document.createElement('li');
-        li.innerText = text;
-        listEl.appendChild(li);
-      });
-
-      document.getElementById('news-progress-date').innerText = document.getElementById('edit-progress-date').value.trim();
-      document.getElementById('news-progress-title').innerText = document.getElementById('edit-progress-title').value.trim();
-      document.getElementById('news-progress-content').innerText = document.getElementById('edit-progress-content').value.trim();
-
-      const updateHonorList = (inputId, listId) => {
-        const ul = document.getElementById(listId);
-        if (!ul) return;
-        ul.innerHTML = '';
-        document.getElementById(inputId).value.split('\n').forEach(line => {
-          const text = line.trim();
-          if (!text) return;
-          const li = document.createElement('li');
-          li.innerText = text;
-          ul.appendChild(li);
-        });
+    async function saveAdminNews() {
+      const payload = {
+        pinnedDate: document.getElementById('edit-pinned-date').value.trim(),
+        pinnedTitle: document.getElementById('edit-pinned-title').value.trim(),
+        pinnedContent: document.getElementById('edit-pinned-content').value.trim(),
+        practiceDate: document.getElementById('edit-practice-date').value.trim(),
+        practiceTitle: document.getElementById('edit-practice-title').value.trim(),
+        practiceList: document.getElementById('edit-practice-list').value.trim(),
+        progressDate: document.getElementById('edit-progress-date').value.trim(),
+        progressTitle: document.getElementById('edit-progress-title').value.trim(),
+        progressContent: document.getElementById('edit-progress-content').value.trim(),
+        honor1: document.getElementById('edit-honor-1').value.trim(),
+        honor2: document.getElementById('edit-honor-2').value.trim(),
+        honor3: document.getElementById('edit-honor-3').value.trim()
       };
-      updateHonorList('edit-honor-1', 'honor-list-1');
-      updateHonorList('edit-honor-2', 'honor-list-2');
-      updateHonorList('edit-honor-3', 'honor-list-3');
 
+      // 先即時更新畫面
+      applyCloudData(payload);
       closeAdminEditModal();
-      openModal('✅ 更新完成！', '<p>消息公告、實作提醒、本週進度與成績公告都已經成功更新囉！</p>');
+
+      // 同步寫入 Google 試算表雲端
+      try {
+        await fetch(CLOUD_API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        openModal('☁️ 雲端更新成功！', '<p>消息公告、實作提醒、本週進度與成績公告都已經同步儲存到 Google 試算表囉！所有學生重新整理就能看到最新內容。</p>');
+      } catch (err) {
+        openModal('⚠️ 儲存提醒', '<p>畫面已先更新，但雲端同步時發生網路問題，請稍後再按一次「儲存並更新」。</p>');
+      }
     }
 
     function logoutAdmin() {
@@ -1402,6 +1449,7 @@
       renderVideoCards('all');
       renderGameCards('all');
       renderPastExams();
+      loadCloudData();
     };
   </script>
 </body>
